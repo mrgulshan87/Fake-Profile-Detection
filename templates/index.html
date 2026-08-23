@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram Fake Profile Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="ig-logo" aria-label="Instagram-style logo">
+        <span></span>
+      </div>
+      <div>
+        <div class="brand-name">Instagram</div>
+        <div class="brand-sub">Fake Profile Detection</div>
+      </div>
+    </div>
+    <div class="model-pill"><span class="dot"></span> Random Forest ML</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <span class="eyebrow">Machine Learning Project</span>
+        <h1>Fake Profile Detection</h1>
+        <p>Enter profile signals to estimate whether an account looks <b>Fake</b> or <b>Genuine</b>.</p>
+      </div>
+      <div class="accuracy-card">
+        <span>Model test accuracy</span>
+        <strong>{{ "%.2f"|format(accuracy) }}%</strong>
+        <small>Random Forest</small>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">01 · Profile information</span>
+            <h2>Enter account details</h2>
+          </div>
+          <span class="required">* Required</span>
+        </div>
+
+        <form method="post">
+          <div class="field-grid">
+            <label class="field full">
+              <span>Profile picture <i>*</i></span>
+              <select name="profile_pic" required>
+                <option value="1" {% if values.profile_pic == '1' %}selected{% endif %}>Available</option>
+                <option value="0" {% if values.profile_pic == '0' %}selected{% endif %}>Not available</option>
+              </select>
+              <small>Checks whether a profile image is present.</small>
+            </label>
+
+            <label class="field">
+              <span>Username <i>*</i></span>
+              <input name="username" value="{{ values.username }}" placeholder="e.g. mr_gulshan" required>
+              <small>Username length is calculated automatically.</small>
+            </label>
+            <label class="field">
+              <span>Full name <i>*</i></span>
+              <input name="fullname" value="{{ values.fullname }}" placeholder="e.g. mr_gulshan" required>
+              <small>Words and total length are calculated automatically.</small>
+            </label>
+
+            <label class="field full">
+              <span>Bio / Description</span>
+              <textarea name="description" rows="3" placeholder="Write the profile bio or description...">{{ values.description }}</textarea>
+              <small>Description length is calculated automatically.</small>
+            </label>
+
+            <label class="field">
+              <span>External URL</span>
+              <select name="external_url">
+                <option value="0" {% if values.external_url == '0' %}selected{% endif %}>No</option>
+                <option value="1" {% if values.external_url == '1' %}selected{% endif %}>Yes</option>
+              </select>
+              <small>Whether the profile has an external link.</small>
+            </label>
+            <label class="field">
+              <span>Private account</span>
+              <select name="private">
+                <option value="0" {% if values.private == '0' %}selected{% endif %}>No</option>
+                <option value="1" {% if values.private == '1' %}selected{% endif %}>Yes</option>
+              </select>
+              <small>Account privacy status.</small>
+            </label>
+
+            <div class="section-break full"><span>Account activity</span></div>
+
+            <label class="field">
+              <span>Posts / Statuses <i>*</i></span>
+              <input type="number" min="0" name="statuses_count" value="{{ values.statuses_count }}" required>
+              <small>Total activity/posts signal.</small>
+            </label>
+            <label class="field">
+              <span>Followers <i>*</i></span>
+              <input type="number" min="0" name="followers_count" value="{{ values.followers_count }}" required>
+              <small>Number of followers.</small>
+            </label>
+            <label class="field full">
+              <span>Following / Friends <i>*</i></span>
+              <input type="number" min="0" name="friends_count" value="{{ values.friends_count }}" required>
+              <small>Number of accounts followed.</small>
+            </label>
+          </div>
+
+          <button class="detect" type="submit"><span>Detect Profile</span><b>→</b></button>
+        </form>
+      </section>
+
+      <aside class="panel result-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">02 · Verification result</span>
+            <h2>Profile analysis</h2>
+          </div>
+          <div class="shield">✓</div>
+        </div>
+
+        {% if error %}
+          <div class="error"><strong>Input error</strong><span>{{ error }}</span></div>
+        {% elif result %}
+          <div class="result {{ 'genuine' if result.is_genuine else 'fake' }}">
+            <div class="result-icon">{{ '✓' if result.is_genuine else '!' }}</div>
+            <div>
+              <span>Prediction</span>
+              <strong>{{ result.label }}</strong>
+            </div>
+            <em>{{ "%.1f"|format(result.confidence) }}% confidence</em>
+          </div>
+
+          <div class="prob-row">
+            <div class="prob-box fake-box"><span>Fake probability</span><strong>{{ "%.1f"|format(result.fake_probability) }}%</strong></div>
+            <div class="prob-box genuine-box"><span>Genuine probability</span><strong>{{ "%.1f"|format(result.genuine_probability) }}%</strong></div>
+          </div>
+
+          <div class="verification">
+            <h3>Signals checked</h3>
+            <div class="checks">
+              <span>Profile picture</span><span>Username pattern</span><span>Name matching</span>
+              <span>Bio length</span><span>External URL</span><span>Privacy</span>
+              <span>Posts</span><span>Followers</span><span>Following</span>
+            </div>
+          </div>
+
+          <div class="disclaimer">ML result based on the supplied training dataset. It is an academic classifier and does not prove that a real-world account is fraudulent.</div>
+        {% else %}
+          <div class="ready">
+            <div class="big-instagram"><div class="ig-logo large"><span></span></div></div>
+            <h3>Ready to verify</h3>
+            <p>Fill in the profile details on the left and run the Random Forest model.</p>
+            <div class="mini-flow"><span>Profile</span><b>→</b><span>Features</span><b>→</b><span>Prediction</span></div>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>Academic Mini Project · Random Forest · 8 engineered profile signals</span>
+    <span>ROC-AUC: {{ "%.4f"|format(roc_auc) }}</span>
+  </footer>
+</div>
+</body>
+</html>
