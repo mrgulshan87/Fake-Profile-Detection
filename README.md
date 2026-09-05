@@ -1,105 +1,63 @@
-# 🕵️ Fake Profile Detection
+# 🌐 My Portfolio Showcase
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Flask](https://img.shields.io/badge/Flask-black)
-![scikit--learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-orange)
+[![Live](https://img.shields.io/badge/Live-Visit%20Site-brightgreen)](https://gulshan-kumar-kushwaha.lovable.app)
+![Built with Lovable](https://img.shields.io/badge/Built%20with-Lovable-black)
+![HTML](https://img.shields.io/badge/HTML5-orange)
+![CSS](https://img.shields.io/badge/CSS3-blue)
+![JavaScript](https://img.shields.io/badge/JavaScript-yellow)
 
-An ML-powered web app that classifies social media profiles as genuine or fake
-using a Random Forest classifier, trained on engineered profile-level signals.
-This is the updated, runnable version of the original college mini project
-**Fake Profile Detection on Social Networking Websites**.
+A personal portfolio website showcasing my data analytics projects, skills,
+and journey as an aspiring Data Analyst — built with [Lovable](https://lovable.dev)
+based on a custom Product Requirements Document (PRD) and design inspiration.
 
-## ✨ What was fixed and improved
+**Live app**: https://gulshan-kumar-kushwaha.lovable.app
 
-- Replaced obsolete Python / old scikit-learn code with current, compatible code
-- Removed Google Colab-only commands from the runnable application
-- Added a Flask web interface with an Instagram-style profile-analysis layout
-- Added automatic feature calculation (username, full-name , name matching)
-- Added profile-picture, external-URL, and private-account signals
-- Kept the Random Forest classifier as the core ML algorithm
-- Added a saved model + evaluation metrics
-- Added `test_model.py` for quick dataset/model verification
+## ✨ What this site includes
 
-## 🔎 Verification Inputs
-
-The app evaluates 8 engineered numerical signals derived from these profile fields:
-
-| # | Signal |
-|---|--------|
-| 1 | Profile picture availability |
-| 2 | Username |
-| 3 | Full name |
-| 4 | Full-name |
-| 5 | Bio / description  |
-| 6 | External URL |
-| 7 | Private account |
-| 8 | Posts / followers / following |
+- A clean, editorial-style landing page introducing my background and goals
+- Project showcase section featuring my data analytics and ML work
+- Skills section covering Excel, SQL, Python, Power BI, and GenAI tools
+- Resume highlights and education (Postgraduate Program in Data Science &
+  Analytics with GenAI, Imarticus Learning)
+- Contact and social links (GitHub, LinkedIn)
 
 ## 🧱 Tech Stack
 
 | Layer      | Technology                  |
-|------------|-------------------------------|
-| Backend    | Python, Flask                 |
-| ML Model   | scikit-learn (Random Forest)  |
-| Notebooks  | Kmeans, Neural Network, SVM, Random Forest comparisons |
-| Frontend   | HTML, CSS (Instagram-style profile layout) |
+|------------|------------------------------|
+| Builder    | Lovable (AI-assisted no-code/low-code) |
+| Frontend   | HTML, CSS, JavaScript         |
+| Deployment | Lovable Cloud Hosting         |
 
 ## 📂 Project Structure
+├── src/ # Site source (managed via Lovable)
+├── public/ # Static assets
+├── package.json # Project dependencies
+└── README.md
 
-```
-├── app.py                       # Flask web app
-├── train_model.py               # Trains & saves the Random Forest model
-├── test_model.py                # Quick verification on hold-out data
-├── model/                       # Saved model + metrics (.joblib)
-├── data/srm csv/                # Training dataset
-├── templates/, static/          # Web UI
-├── *.ipynb                      # Exploratory notebooks (KMeans, Neural Net, SVM, Random Forest)
-└── pdf/                         # Project report
-```
 
-## 🚀 Run in VS Code
+## 🚀 Run Locally
 
-### 1. Create a virtual environment
+Prefer working locally? You'll need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
 ```bash
-python -m venv .venv
-.venv\Scripts\activate      # Windows
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
 ```
 
-### 2. Install packages
-```bash
-pip install -r requirements.txt
-```
+## 🔁 Continue Editing in Lovable
 
-### 3. Start the website
-```bash
-python app.py
-```
-Open **http://127.0.0.1:5000**
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0e480823-b3f2-413a-98ee-95572ed69635).
 
-### 4. Run model verification
-```bash
-python test_model.py
-```
-Prints hold-out accuracy/ROC-AUC and predictions for one genuine and one fake sample record.
-
-## 🔁 Retrain the Model
-```bash
-python train_model.py
-```
-Updates `model/fake_profile_model.joblib` and `model/metrics.joblib`.
+- **Ship faster**: describe what you want to build and Lovable handles the code
+- **Stay in sync**: every change made in Lovable is committed straight to this repository
+- **Full ownership**: this code is yours — push to `main` on GitHub and changes sync back into Lovable
 
 ## 📸 Screenshot
 
-![App Screenshot](Screenshot.png)
-
-## ⚠️ Important Academic Note
-
-The project report describes a Random Forest approach using profile-level
-signals (profile picture, username/name properties, external URL, privacy, posts, followers, following). This app follows that
-flow and produces an ML classification based on the supplied academic
-dataset — **it is not proof that a real-world social media account is
-fraudulent**, and should not be used as one.
+![Portfolio Screenshot](Screenshot.png)
 
 ## 📄 License
 
@@ -108,4 +66,4 @@ This project is licensed under the [MIT License](LICENSE).
 ## 👤 Author
 
 **Gulshan Kumar Kushwaha**
-[GitHub](https://github.com/mrgulshan87) · [LinkedIn](https://linkedin.com/in/gulshan-kumar-kushwaha-b62282214)
+[GitHub](https://github.com/mrgulshan87) · [LinkedIn](https://linkedin.com/in/gulshan-kumar-kushwaha-b62282214) · [Portfolio](https://gulshan-kumar-kushwaha.lovable.app)
